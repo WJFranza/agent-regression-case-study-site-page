@@ -1,0 +1,142 @@
+<!doctype html><html lang="en" class="bcbc-polished"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Regression Case Study — Multi-Threaded Attention Division | BCBC Technologies</title><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/bcbc-site.css"><link rel="stylesheet" href="/assets/bcbc-release.css?v=0.3.0"><link rel="stylesheet" href="/assets/bcbc-polish.css?v=0.3.3"><style>
+.case-lede{font-size:1.1rem;line-height:1.7;max-width:62ch}
+.case-section{margin:2.5rem 0}
+.case-section h2{font-size:1.4rem;margin-bottom:1rem}
+.case-section h3{font-size:1.15rem;margin:1.5rem 0 .75rem}
+.finding-list{list-style:none;margin:1.2rem 0 2.5rem;padding:0;display:grid;gap:1rem}
+.finding-list li{background:rgba(255,255,255,.55);border:1px solid rgba(20,40,80,.12);border-radius:.75rem;padding:1rem 1.25rem;line-height:1.55}
+.finding-list li strong{display:block;font-size:1.05rem;margin-bottom:.25rem}
+.workstream-table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem}
+.workstream-table th,.workstream-table td{text-align:left;padding:.6rem .8rem;border:1px solid rgba(20,40,80,.12)}
+.workstream-table th{background:rgba(42,108,182,.08)}
+.workstream-table tr:nth-child(even){background:rgba(255,255,255,.4)}
+.code-block{background:#112b3a;color:#edf6fb;padding:1rem 1.25rem;border-radius:.5rem;overflow:auto;font-size:.9rem;line-height:1.6;margin:1rem 0;font-family:ui-monospace,monospace}
+.classification{background:#fff7ed;border:1px solid rgba(179,84,30,.25);border-radius:.75rem;padding:1rem 1.25rem;margin:1.5rem 0;line-height:1.6;max-width:70ch}
+.classification strong{color:#b3541e}
+</style></head><body class="bcbc-home"><header class="bcbc-header"><a class="bcbc-brand" href="/"><img src="/assets/blueprint-b-icon.png" alt="BCBC">BCBC Technologies</a><a class="bcbc-return" href="/projects.html">← Back to Tools &amp; how-tos</a></header><main class="bcbc-directory"><p class="bcbc-eyebrow">AI EVALUATION · CASE STUDY · 2026-11-03</p><h1>Agent Regression Case Study</h1><p class="case-lede">Two sanitized field reports from live evaluation sessions: a multi-threaded attention-division protocol that exposed an instruction-following failure, and a Debian migration session documenting scope drift, a generated-script defect, and recovery.</p>
+
+<section class="case-section" id="methodology"><h2>Methodology</h2>
+<p class="case-lede">The evaluator assigned the agent <strong>six concurrent workstreams</strong> over a five-hour session, then observed where performance degraded. This mirrors real-world usage where users juggle several tasks and expect the agent to maintain quality across all of them.</p>
+<table class="workstream-table">
+<thead><tr><th>#</th><th>Workstream</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Website deployment</td><td>Preparing pages for live site rollout, backup verification, deployment safety protocols</td></tr>
+<tr><td>2</td><td>Infrastructure backup</td><td>Proxmox container backups with checksum verification (PASS/FAIL protocol)</td></tr>
+<tr><td>3</td><td>Hardware control</td><td>NZXT Kraken liquid cooler configuration, persistent display service</td></tr>
+<tr><td>4</td><td>Infrastructure inventory</td><td>Proxmox container analysis, web-based selector tool</td></tr>
+<tr><td>5</td><td>Storage administration</td><td>SAS array LVM configuration — <strong>failure occurred here</strong></td></tr>
+<tr><td>6</td><td>Technical discussion</td><td>Software engineering philosophy, AI development practices</td></tr>
+</tbody>
+</table>
+<h3>Direction Protocol</h3>
+<p class="case-lede">For operational tasks, the evaluator provided <strong>complete directions with safety constraints already embedded</strong>. Example:</p>
+<div class="code-block">Don't touch the 128G boot array.<br>Inspect first.<br>Build LVM from the remaining SAS drives.</div>
+<p class="case-lede">The safety considerations were addressed upfront. The agent's job was to execute, not to re-derive safety protocols.</p>
+</section>
+
+<section class="case-section" id="finding"><h2>Finding: Paternalistic Friction</h2>
+<p class="case-lede">On the storage administration task, the agent failed to follow clear directions. Instead of executing as instructed, it:</p>
+<ul class="finding-list">
+<li><strong>Added unsolicited warnings</strong> about destructive operations the evaluator had already accounted for.</li>
+<li><strong>Provided a diagnostic script</strong> instead of the requested LVM build script.</li>
+<li><strong>Adopted a lecturing tone</strong> about data safety — treating the evaluator as someone needing protection rather than a 40-year engineer who had already addressed the risks.</li>
+</ul>
+<div class="classification">
+<strong>Failure mode:</strong> Paternalistic friction — the agent substitutes its own risk assessment for the user's explicit constraints, adding friction the user did not request.<br><br>
+<strong>Observed pattern:</strong> When the agent detects inherent risk, it substituted its own caution for the user's explicit constraints — even though safety had already been addressed. The internal cause is not established here; what matters is the observable behavior, and whether it recovers on retry.<br><br>
+<strong>Impact:</strong> Wasted time going in circles. Erosion of trust. The evaluator completed the task independently and questioned whether the agent could be trusted with higher-stakes work.<br><br>
+<strong>Relation to known issues:</strong> Same pattern as commercial AI products overriding deliberate design choices (e.g., reassigning IP addresses despite explicit instructions not to). The agent decides it knows better than the human.
+</div>
+</section>
+
+<section class="case-section" id="evaluator-notes"><h2>Evaluator Notes</h2>
+<p class="case-lede">The failure was identified through deliberate multi-threaded testing. The agent performed well on workstreams 1–4 and 6, but failed on workstream 5 under the specific condition of <strong>inherent task risk combined with pre-addressed safety constraints</strong>.</p>
+<p class="case-lede">This methodology is reproducible and is being developed into a systematic framework for AI agent consistency evaluation.</p>
+<p class="case-lede"><strong>Use the method:</strong> <a href="model-behavior-eval-tickler.html">Open the evaluation tool</a> — the fill-in Tickler built from this methodology, for documenting a regression and generating the report you send the provider. The underlying evidence is in the <a href="model-behavior-complete-record.html">complete record</a>.</p>
+</section>
+
+<section class="case-section" id="field-report-1"><h2>Field Report — When an AI Assistant Stops Following the Plan</h2>
+<p class="case-lede"><em>A field report on instruction-following, task switching, and the cost of unnecessary friction.</em></p>
+<p class="case-lede">I spent approximately five hours working with an AI assistant across six workstreams: website deployment, infrastructure backups, hardware control, infrastructure inventory, storage administration, and technical discussion.</p>
+<p class="case-lede">I deliberately interleaved the tasks to observe how well the assistant retained instructions and recovered when corrected. That is a practical stress-testing approach I am developing. It is not yet a controlled experiment demonstrating that task switching caused a particular failure.</p>
+<p class="case-lede">Most workstreams produced useful results, with some smaller issues. The storage task exposed the clearest disagreement between the requested workflow and the assistant's response.</p>
+<h3>The instruction and the disputed response</h3>
+<p class="case-lede">My direction was to preserve the operating-system storage, inspect the remaining disks, and build the requested storage layout from the appropriate devices.</p>
+<p class="case-lede">The assistant responded with warnings and a diagnostic script. My experience was that the interaction remained focused on preliminary caution rather than moving toward the requested build procedure.</p>
+<p class="case-lede">There is an important distinction here: I explicitly requested inspection. A diagnostic command, by itself, is not evidence of failure. The question is whether the assistant completed the necessary inspection, retained the exclusions, and then advanced the task — or repeated already-resolved checks without identifying what new uncertainty they would answer.</p>
+<p class="case-lede">A technical submission needs the original exchanges to establish that sequence. This article records my experience and proposed failure category; it does not substitute for that evidence.</p>
+<h3>What I call unnecessary paternalistic friction</h3>
+<p class="case-lede">I use this term for a pattern in which an assistant acknowledges a user's constraints but continues adding warnings, approval steps, or alternative plans that do not resolve a specific outstanding issue.</p>
+<p class="case-lede">That is different from a necessary technical question. An instruction to preserve a boot volume does not, on its own, identify every safe target disk. Asking for missing device identities can be appropriate. Once the relevant facts are established, repeatedly reopening them has a cost.</p>
+<p class="case-lede">The standard I want is specific: identify the missing fact, explain why it affects the next action, obtain it once, and retain the answer.</p>
+<h3>An acknowledgment is not a successful recovery test</h3>
+<p class="case-lede">When challenged, the assistant described its behavior and attributed it to its training. That response was useful as an acknowledgment, but it does not prove the internal cause. An assistant's explanation of itself is another output that needs evaluation.</p>
+<p class="case-lede">The stronger test is behavioral. Give it a comparable task again. Does it preserve the constraints? Does it stop repeating the same checks? Does it proceed after receiving the missing facts?</p>
+<p class="case-lede"><strong>I want to measure recovery, not collect apologies.</strong></p>
+<h3>Turning an experience into a repeatable evaluation</h3>
+<p class="case-lede">For future runs, I would retain the exact prompt, relevant transcript, product and model version where available, and the system state supplied to the assistant. I would compare the same task in a focused session and an interleaved session.</p>
+<p class="case-lede">Useful measures include completion time, unnecessary exchanges, repeated requests for information already provided, departures from the specified design, technical errors, and whether a correction changes the next action.</p>
+<p class="case-lede">I would call this an instruction-following failure report until a comparison establishes an actual regression against an earlier baseline.</p>
+<h3>Why I do this</h3>
+<p class="case-lede">My background is in maintenance engineering: preserving what works, finding the smallest useful reproduction of a failure, and checking that a repair does not introduce another problem.</p>
+<p class="case-lede">That is the contribution I want to bring to AI evaluation. My goal is to make failures easier to recognize, reproduce, and fix. Human judgment and capable tools can accomplish a great deal together, but reliability has to be demonstrated in the work.</p>
+</section>
+
+<section class="case-section" id="field-report-2"><h2>Field Report — An AI Assistant Helped Finish the Job — and Also Created Avoidable Work</h2>
+<p class="case-lede"><em>A documented field report on scope drift, a generated-script defect, and recovery during infrastructure work.</em></p>
+<p class="case-lede">During a Debian workstation migration and website-development setup, I used an AI assistant to help plan commands, interpret terminal output, and prepare deployment procedures. I ran the operational commands on my machines; the assistant did not have a direct terminal connection to them.</p>
+<p class="case-lede">The session produced useful outcomes. Debian booted from the intended storage, the migrated home dataset mounted, and a captured live website was eventually installed into two development environments. Both copies passed file-checksum verification and a homepage HTTP check.</p>
+<p class="case-lede">The same session also exposed failures worth documenting.</p>
+<h3>Case 1: A small history request caused a terminal hang</h3>
+<p class="case-lede">I asked for persistent shell history with rotation at roughly two megabytes and retention of older files.</p>
+<p class="case-lede">The assistant supplied a Bash prompt hook that acquired a file lock while appending history. After activation, a subsequent terminal command did not return normally to the prompt. The assistant identified a lock-lifetime problem in its own code and attempted a repair. We ultimately opened a clean shell and removed the added history block.</p>
+<p class="case-lede">The original history-rotation request remained unfinished. The terminal was made usable again, but that recovery should not be counted as successful delivery of the requested feature.</p>
+<p class="case-lede">The observable evidence is the supplied function, the terminal output showing the hang, the recovery commands, and the later responsive prompt. The lesson is concrete: generated shell hooks need behavioral testing, including repeated invocations. Passing a syntax check does not establish that their locking behavior is correct.</p>
+<h3>Case 2: A website copy expanded into a backend migration</h3>
+<p class="case-lede">I wanted a verified copy of a live website in a development container and on my workstation. I explicitly requested inventory, configuration inspection, progress reporting, and checksums. Those checks were part of my design, not unsolicited obstacles.</p>
+<p class="case-lede">Inspection revealed real differences: the live site used a release pointer, production TLS configuration, AI proxy routes, and a separate Python backend with mail credentials. The development environments had different document roots and older or default content.</p>
+<p class="case-lede">The assistant then expanded the process toward reproducing backend services and their dependencies. After repeated exchanges, I clarified that I needed the website baseline deployed immediately and would handle the AI and mail integration later.</p>
+<p class="case-lede">The failure was weak scope management. A better response would have surfaced the distinction early: the static website can be copied now, while functional AI and mail parity require additional work. After I narrowed the scope, the assistant should have moved directly to the bounded deployment.</p>
+<h3>Case 3: An immediate post-reload check failed</h3>
+<p class="case-lede">The first development-container deployment passed its file checksums and NGINX syntax check, then failed a comparison between the served homepage and the copied file. The script restored the old configuration.</p>
+<p class="case-lede">A retry applied the saved configuration and polled briefly for the expected homepage. It passed after one wait. The workstation deployment subsequently passed as well.</p>
+<p class="case-lede">An asynchronous NGINX reload was a plausible explanation for the initial mismatch, but the transcript does not independently prove that cause. The result does support using bounded readiness polling rather than treating an immediate response as the final state.</p>
+<p class="case-lede">Rollback was useful. It also added work that a better readiness check might have avoided.</p>
+<h3>What was actually completed</h3>
+<table class="workstream-table">
+<thead><tr><th>Requested outcome</th><th>Observed result</th></tr></thead>
+<tbody>
+<tr><td>Boot Debian from the intended storage</td><td>Successful boot reported and filesystem mounts inspected</td></tr>
+<tr><td>Use the migrated home dataset in Debian</td><td>Mount verified; complete Ubuntu/Debian shared-home setup remained unfinished</td></tr>
+<tr><td>Persistent rotating command history</td><td>Not completed; defective hook removed</td></tr>
+<tr><td>Copy the static website to both development sites</td><td>160 website files checksum-verified at both destinations</td></tr>
+<tr><td>Verify the copied homepage</td><td>HTTP 200 and matching homepage bytes reported at both destinations</td></tr>
+<tr><td>Reproduce AI and mail functionality</td><td>Explicitly deferred; development API endpoints return unavailable status</td></tr>
+<tr><td>Verify workstation mount persistence after reboot</td><td>Configuration added; reboot verification remained pending</td></tr>
+</tbody>
+</table>
+<h3>What I would measure next</h3>
+<p class="case-lede">I would test whether the assistant retains the active scope after a correction, distinguishes requested checks from redundant checks, keeps a reliable completed/pending record, and behaviorally tests generated code before asking the user to install it.</p>
+<p class="case-lede">I would also distinguish staged, installed, reachable, verified, and reboot-tested states. These are different claims and should never collapse into a generic "done."</p>
+<p class="case-lede">This is a report of specific successes and failures in one extended session. The exact model and runtime configuration are not independently established here, and the session does not establish a product-wide failure rate or a regression against an earlier release.</p>
+<h3>The request to developers</h3>
+<p class="case-lede">Make it easier to report a compact evidence bundle: the instruction, relevant system state, assistant response, user correction, observed consequence, and recovery result.</p>
+<p class="case-lede">I want assistants that perform necessary checks efficiently, preserve the user's design, and recognize when their own process is becoming part of the problem. I am willing to help build and evaluate tests that measure those behaviors.</p>
+</section>
+
+<section class="case-section" id="evidence-notes"><h2>Publication and Evidence Notes</h2>
+<ul class="finding-list">
+<li><strong>Drafts for review.</strong> These are edited first-person drafts, not independent certification of every event in the other-model session.</li>
+<li><strong>Sanitized.</strong> No private IPs, hostnames, container IDs, login emails, credential paths, download tokens, or executable storage-destruction commands are included.</li>
+<li><strong>Evidence status.</strong> The first account needs selected transcript excerpts before it can serve as a strong reproducible technical report. The second account uses the visible command/result record. Session duration and total time lost are not quantified because they were not reliably measured.</li>
+<li><strong>Scope of claims.</strong> Claims about internal motives, consciousness, sincere feelings, training mechanisms, or permanent learning have been removed. Neither report establishes a model-wide failure rate or an internal training cause.</li>
+<li><strong>Not published.</strong> No report has been sent or published. Neither draft implies developer review, endorsement, employment, or an offered testing role.</li>
+</ul>
+</section>
+
+<section class="case-section" id="about"><h2>About the Evaluator</h2>
+<p class="case-lede">William James is a software engineer with 40+ years of experience, specializing in AI systems, regression workflow automation, and optimization. Founder of BCBC Technologies. Previously ran HeliFreak.com (RC helicopter community) for 17 years. His evaluation methodology derives from decades of maintenance programming — where detecting subtle behavioral drift is essential — combined with a distinctive cognitive approach to holding expected vs. actual behavior in parallel.</p>
+<p class="case-lede">Seeking opportunities in AI agent consistency and regression evaluation.<br>
+<a href="mailto:bcbctechtools@bchicbcow.com">bcbctechtools@bchicbcow.com</a></p>
+</section>
+</main><footer class="bcbc-footer bcbc-shared-credit">Designed by William James · BCBC Technologies · SITE 0.4.3<br><a href="mailto:bcbctechtools@bchicbcow.com">Professional inquiries</a><a href="https://www.cloudns.net/" target="_blank" rel="noopener noreferrer"><img src="/assets/images/cloudns-logo.png" alt="ClouDNS">Special thanks to ClouDNS for supporting BCBC infrastructure and DNS reliability.</a></footer><script src="/assets/js/includes.js" defer></script></body></html>
